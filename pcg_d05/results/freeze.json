@@ -1,0 +1,30 @@
+{
+  "split": "13d2d7c16e018923404893688f7ffcb9e7379c7def6e0b41ab79c3e58c2e2b4b",
+  "choice": {
+    "alpha": 0.0,
+    "threshold": 0.628405455358892
+  },
+  "files": {
+    "PROTOCOL.md": "fdc254b434c64e1de6e6dc52ff7f8f957694cd720f00234c38e1fca538847bbc",
+    "engine.py": "59833956b923b0f66d73fff7f97b01e9582d10f4795061c783927810d08931b4",
+    "core.py": "58f0e3bd9e9a5fe3f443c572b74302ace9635f36f6619c931b3c646f768e257d",
+    "fit.py": "b3c1de2e02c70be8216bda24a45c669ba4278185c9207ab83600963fb9bc50c2",
+    "robust.py": "cb06169756c2123933b1e64de7d33d296d4b0da05fc0276d5ca188cf8a4a1243",
+    "select_guard.py": "16e92e8e635fccc60feea4f183ad22ca29e8469c1eabb61a745bec536a4345a8",
+    "guard_audit.py": "f70aee85993e4f46e16ccffb8be108d37c579ce47c5d8e51147588fefe6201a9",
+    "replay.py": "38fd0532b98f567a23e5c4853fadce744e9939bef726fef3dddfeb853d0421b1",
+    "fp16.py": "3d656cac60054b678cc34638b82d8d337e9ff9f888963056a6e211c92aeee114",
+    "results/probe.npz": "c48d2eab4ae99132ac3e621e20347b8ffaf25cd3b4cac6bc6a79de46179fcc11",
+    "results/choice.json": "65ad4dd2e81205ed95afe5490c8c227766543cb0ff13554c1442453ff788f69c",
+    "results/mask_fp16w.tflite": "471b93bff42f098e2f81d8001246ba9ec8ccca314f6edf645e84772294aa82ea",
+    "results/selection.csv": "562f2a930f4b567135571bb7ff9b0dc12a4b1e5025ede732bad8ede099275776",
+    "../pcg_d02/pcg.py": "512c02de7c2f6000fd459f0160c1b979ea44a516c289a38bf06d1bd62350b3ca",
+    "../pcg_d02/evaluate.py": "dfa99f7a348a95369e2c5a1aacb06a8a9846e7cd9e46308f01af34763dfd0ccc",
+    "../pcg_pilot/signals.py": "1ee6105569d96f3750f3a48aba2b75dc878a4c19a0fa24bc6a085863d754a9b2",
+    "../pcg_data/freeze.py": "7461ade62c4119a648926fc5362795d15065aeb0713346065131a4621fb94871",
+    "../pcg_data/development.py": "5a79aa16521c68753bc650f6f306c4a717bf582937491b209791151c56b9be93",
+    "../pcg_d02/results/mask_fp32.tflite": "a22d318d32aeb20b29294ecb0cef7efb253ff04ea374cbcbbef4b2349b0e839a",
+    "../pcg_d02/results/mask_int8.tflite": "15669c63c14c03050a334f9541b097e75cced381570f72201f6e280cbd86b197",
+    "../pcg_d02/results/mask.keras": "bb0150131afda1734449ec999b83ecadbbf6caa9dbfbb1a11a1d1a3170afc686"
+  }
+}

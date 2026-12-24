@@ -1,0 +1,4 @@
+offset_ms,hit_250_us,hit_800_us,min_extra_fp_during_tp_lead,max_extra_fp_during_tp_lead,extra_hits_by_2p5s,extra_fp_by_2p5s,extra_fp_by_3s
+0,2103834,2534681,2,9,1,9,0
+400,2188385,2242470,1,9,0,0,0
+2000,2103830,2242407,2,9,0,0,0

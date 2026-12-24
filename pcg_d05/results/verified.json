@@ -1,0 +1,11 @@
+{
+  "total_visits": 511,
+  "test_visits": 79,
+  "block_cases": 2256,
+  "test_site_rows": 19908,
+  "plan_sha256": "20d5223b976530a0a198a210f5f1bfecce1cc2b3ce8e89f646879a695d9134d9",
+  "files": {
+    "formal_test_0.csv": "e1deb2b3dc1700d88c7ea8c84f347b9d59ccef2f452256a77abb8092c69d2779",
+    "test_summary.csv": "5b9a6d4ce4ffd2f5d37a0f5287e7a078d3fbb2b7ca0d394d7e4a911576483432"
+  }
+}

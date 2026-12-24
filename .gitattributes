@@ -1,0 +1,5 @@
+# Preserve the byte-level experiment locks on checkout.
+* -text
+*.tflite binary
+*.keras binary
+*.npz binary

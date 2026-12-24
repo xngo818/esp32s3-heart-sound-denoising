@@ -1,0 +1,23 @@
+2026-12-17T17:25:38.120969+08:00 E07.1 pMC=120s qMC=short M=0:idle,1:replay,2:butter,3:cheby1,4:ellip,5:wiener,6:int8 C=0:raw,1:hum,2:mixed !=stop
+2026-12-17T17:25:38.125428+08:00 PCG_E03 status=OK rgb_pin=48 model_crc=75df124e operators=FULLY_CONNECTED,LOGISTIC input=297 output=130 arena=98304 used=4028
+2026-12-17T17:25:38.125905+08:00 RAM total=304804 before=270780 after=172276 free=172296 min_boot=172276 min_local=172276 alloc_peak_seen=129552 largest=114688 stack_left=9000 invokes=1
+2026-12-17T17:25:38.126574+08:00 RGB pin=48 requested=0,0,0
+2026-12-17T17:25:38.131825+08:00 OUT type=g input_crc=31c2d2d9 invoke_us=3718 different=0 max_abs=0 hex=7f7f6ede9d8d858484838382828282828181818181818181818181818181818181818181818181818181818181818181818181818181818181818181818182828282838383848587888685868889898a8a8b8c8f8f929496a0a0a3aab2bcccccd8eb071b28446c777c7e7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7fde
+2026-12-17T17:25:40.203195+08:00 ARM state=6 clip=2 slots=58 window_us=120000000 target_us=11502887 lead_ms=1000 cpu_mhz=240 warmup=1
+2026-12-17T17:27:41.202903+08:00 END status=ok state=6 clip=2 start_us=11503877 elapsed_us=120001003 slots=58 cycles=58 samples=232000 invokes=1914 input_crc=f83b4101 pcm_crc=1462e25d max_late_us=1001 max_frame_us=16205 max_tail_us=29754 gap_outliers=0 stack_left=8088
+2026-12-17T17:27:43.273559+08:00 ARM state=0 clip=2 slots=2 window_us=4137931 target_us=134577880 lead_ms=1000 cpu_mhz=240 warmup=1
+2026-12-17T17:27:48.412730+08:00 END status=ok state=0 clip=2 start_us=134578877 elapsed_us=4138000 slots=2 cycles=0 samples=0 invokes=0 input_crc=00000000 pcm_crc=00000000 max_late_us=35 max_frame_us=0 max_tail_us=0 gap_outliers=0 stack_left=8088
+2026-12-17T17:27:50.483507+08:00 ARM state=1 clip=2 slots=2 window_us=4137931 target_us=141787878 lead_ms=1000 cpu_mhz=240 warmup=1
+2026-12-17T17:27:55.622527+08:00 END status=ok state=1 clip=2 start_us=141788877 elapsed_us=4138000 slots=2 cycles=2 samples=8000 invokes=0 input_crc=f83b4101 pcm_crc=178c6e86 max_late_us=35 max_frame_us=24 max_tail_us=48 gap_outliers=0 stack_left=8088
+2026-12-17T17:27:57.693395+08:00 ARM state=2 clip=2 slots=2 window_us=4137931 target_us=148997878 lead_ms=1000 cpu_mhz=240 warmup=1
+2026-12-17T17:28:02.832408+08:00 END status=ok state=2 clip=2 start_us=148998877 elapsed_us=4138000 slots=2 cycles=2 samples=8000 invokes=0 input_crc=f83b4101 pcm_crc=4c5bccae max_late_us=35 max_frame_us=7104 max_tail_us=1740 gap_outliers=0 stack_left=8088
+2026-12-17T17:28:04.902542+08:00 ARM state=3 clip=2 slots=2 window_us=4137931 target_us=156207878 lead_ms=1000 cpu_mhz=240 warmup=1
+2026-12-17T17:28:10.042161+08:00 END status=ok state=3 clip=2 start_us=156208877 elapsed_us=4138000 slots=2 cycles=2 samples=8000 invokes=0 input_crc=f83b4101 pcm_crc=89789fc6 max_late_us=35 max_frame_us=3067 max_tail_us=777 gap_outliers=0 stack_left=8088
+2026-12-17T17:28:12.112474+08:00 ARM state=4 clip=2 slots=2 window_us=4137931 target_us=163417878 lead_ms=1000 cpu_mhz=240 warmup=1
+2026-12-17T17:28:17.252008+08:00 END status=ok state=4 clip=2 start_us=163418877 elapsed_us=4138000 slots=2 cycles=2 samples=8000 invokes=0 input_crc=f83b4101 pcm_crc=a3b73227 max_late_us=35 max_frame_us=2205 max_tail_us=572 gap_outliers=0 stack_left=8088
+2026-12-17T17:28:19.322002+08:00 ARM state=5 clip=2 slots=2 window_us=4137931 target_us=170627881 lead_ms=1000 cpu_mhz=240 warmup=1
+2026-12-17T17:28:24.461695+08:00 END status=ok state=5 clip=2 start_us=170628877 elapsed_us=4138000 slots=2 cycles=2 samples=8000 invokes=0 input_crc=f83b4101 pcm_crc=d3277992 max_late_us=35 max_frame_us=10437 max_tail_us=19094 gap_outliers=0 stack_left=8088
+2026-12-17T17:28:26.532026+08:00 ARM state=6 clip=2 slots=2 window_us=4137931 target_us=177837885 lead_ms=1000 cpu_mhz=240 warmup=1
+2026-12-17T17:28:31.672344+08:00 END status=ok state=6 clip=2 start_us=177838877 elapsed_us=4138001 slots=2 cycles=2 samples=8000 invokes=66 input_crc=f83b4101 pcm_crc=1462e25d max_late_us=36 max_frame_us=16184 max_tail_us=29731 gap_outliers=0 stack_left=8088
+2026-12-17T17:28:31.677725+08:00 PCG_E03 status=OK rgb_pin=48 model_crc=75df124e operators=FULLY_CONNECTED,LOGISTIC input=297 output=130 arena=98304 used=4028
+2026-12-17T17:28:31.678222+08:00 RAM total=304804 before=270780 after=172276 free=172276 min_boot=171556 min_local=172276 alloc_peak_seen=129552 largest=114688 stack_left=8088 invokes=2048

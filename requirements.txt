@@ -1,0 +1,2 @@
+-r pcg_pilot/requirements.lock
+pyserial==3.5
