@@ -10,6 +10,8 @@ Balanced accuracy gives sensitivity and specificity equal weight. The same class
 
 ## Device timing
 
+The [reproduction guide](../Reproduction_Guide.md) explains how to recompute the paired differences and cutoff counts from reduced timing records, and how to collect new runs on an ESP32-S3.
+
 [Timing](timing.csv) reports three starting offsets, each with two packet settings. Times start at the first sample. USB preloading and log transfer lie outside the timer. All three offsets use the same two-second observation length.
 
 - RQ1 ends at the final filtered output of a0007. There were 10 replay pairs per offset.
@@ -21,6 +23,6 @@ Balanced accuracy gives sensitivity and specificity equal weight. The same class
 
 [Readings](readings.csv) contains 15,754 accepted video readings from an ALIENTEK C0 meter. The source field locates a frame in the private measurement log. No video, audio or participant-level traces are included. Each row gives the window, elapsed seconds, power in watts and a provenance label. Adjacent video frames can repeat the same display reading.
 
-The window order is idle, replay, Butterworth, Chebyshev I, elliptic, Wiener and INT8. During each 120.001-second window the serial port stayed closed. The analysis excludes three seconds from both ends. Integrating power by the trapezoidal rule and dividing by the observed span gives the [seven time-weighted means](../pcg_power/measurement/comparison.csv). Each active window repeated the same a0007 mixture 58 times. Energy in millijoules per cycle equals mean milliwatts times 120.001 seconds divided by 58.
+The window order is idle, replay, Butterworth, Chebyshev I, elliptic, Wiener and INT8. Each run lasted 120.001 seconds. The serial client closed the port before timing and reopened it 0.389–0.403 seconds before the end. The analysis excluded the first and last three seconds, so the port remained closed throughout the retained interval. Integrating power by the trapezoidal rule and dividing by the observed span gives the [seven time-weighted means](../pcg_power/measurement/comparison.csv). Each active window repeated the same a0007 mixture 58 times. Energy in millijoules per cycle equals mean milliwatts times 120.001 seconds divided by 58.
 
 [Board comparison](board_power.csv) joins separate timing and power runs on that fixed mixture. The 2.79 dB gain advantage over Wiener is specific to this replay. The 4.63 dB difference in the host comparison covers six types of added noise. These board measurements include waiting, omit classification and cannot isolate neural inference power or compare packet schedules.
