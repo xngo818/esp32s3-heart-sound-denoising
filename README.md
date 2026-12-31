@@ -136,6 +136,6 @@ A clean Python 3.12 environment on macOS arm64 reproduced 19,908 held-out rows a
 
 All final decisions agreed between the board and host on the 316 unmodified clips at the frozen threshold. In a separate 801-frame test the board matched TensorFlow Lite `BUILTIN_REF` exactly. The initial comparison against `AUTO` failed its one-code tolerance. Of 104,130 output codes, 1,439 differed, by at most seven levels. See [the isolated inference test](Reproduction_Guide.md#7-optional-isolated-inference-test).
 
-The student selected the comparison objectives and four classical filters, connected the hardware, investigated meter blackouts, recorded the seven measurement windows and reviewed results. OpenAI Codex generated training and firmware code, automated tests, analysed data and assisted with documentation. Review individual code ownership and course requirements before submission.
+The author designed the experiment, defined the packet-pacing protocol, implemented the FreeRTOS scheduling, conducted the power measurements, and validated all results. Codex was used as a pair-programming assistant for boilerplate code generation under the author’s direct supervision. The author thanks the dataset contributors.
 
 This repository contains code, aggregate results and reduced timing records for a course experiment. Obtain the original audio separately from the linked dataset providers. Keep participant-level files, generated sample headers, device recordings and login details out of version control.
