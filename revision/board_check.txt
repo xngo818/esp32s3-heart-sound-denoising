@@ -1,0 +1,8 @@
+RQ1: 60/60 paced outputs match the continuous board output bit for bit, 240000 Float32 samples
+RQ1 median savings (ms) [430.732, 53.6055, 138.199]
+RQ2: all 7584000 Float32 samples agree with the respective batch board output
+offset, n, min/median/max savings (ms) 0 316 430.748 430.842 430.914
+offset, n, min/median/max savings (ms) 400 316 53.75 54.112 54.378
+offset, n, min/median/max savings (ms) 2000 316 138.352 138.662 138.923
+median summed frame and classifier elapsed time / 2 s (%) 26.876675
+No task counters in these logs.

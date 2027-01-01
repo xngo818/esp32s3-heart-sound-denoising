@@ -1,0 +1,75 @@
+--- a/pcg_e082/main/stream.cc
++++ b/pcg_e082/main/stream.cc
+@@ -6,6 +6,10 @@
+ #include "noisy.h"
+ #include "freertos/FreeRTOS.h"
+ #include "freertos/queue.h"
++#include "freertos/task.h"
++#if !CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER
++#error "Enable FreeRTOS run-time stats using ESP Timer"
++#endif
+ #include "driver/usb_serial_jtag.h"
+ #include "esp_heap_caps.h"
+ #include "esp_timer.h"
+@@ -28,6 +32,8 @@
+     esp_timer_handle_t timer;
+     int ticks,block,offset,until,releases,overflow,min_gap,max_gap,outside;
+     int64_t start,last;
++    TaskHandle_t consumer;
++    uint32_t base_us, consumer_us, peak_cb_us, span_us, misses;
+ };
+ Source src;
+ bool valid=false;
+@@ -41,7 +47,24 @@
+ // For a partial final packet wait up to the next scheduled boundary.
+ void tick(void *) {
+     const int64_t now=esp_timer_get_time();
++    // Sample while the higher priority timer task has preempted the
++    // consumer on core 0. Numeric ticks are microseconds with the requested clock.
++    struct ObserveExit {
++        int64_t begin;
++        ~ObserveExit() {
++            const uint32_t us=uint32_t(esp_timer_get_time()-begin);
++            src.peak_cb_us=std::max(src.peak_cb_us,us);
++            if (us>=500) ++src.misses;
++        }
++    } observation{now};
+     const int t=src.ticks++;
++    if (t==0 || t==N) {
++        TaskStatus_t snapshot{};
++        vTaskGetInfo(src.consumer,&snapshot,pdFALSE,eInvalid);
++        const uint32_t total=uint32_t(snapshot.ulRunTimeCounter);
++        if (t==0) src.base_us=total;
++        else {src.consumer_us=total-src.base_us;src.span_us=uint32_t(now-src.start);}
++    }
+     if (!t) src.start=now;
+     else if (t<N) {
+         const int gap=static_cast<int>(now-src.last);
+@@ -129,6 +152,7 @@
+     const int blocks[]={0,500,1600};
+     src.clip=sources[clip]; src.offset=offsets[phase]; src.block=blocks[mode];
+     src.until=src.block ? ((N+src.offset+src.block-1)/src.block*src.block-src.offset) : N;
++    src.consumer=xTaskGetCurrentTaskHandle();
+     src.min_gap=INT32_MAX;
+     src.queue=xQueueCreate(36,sizeof(Packet));
+     if (!src.queue) {line("ERROR queue"); return 0;}
+@@ -205,7 +229,10 @@
+     line(msg);
+     if(classify) {
+         std::snprintf(msg,sizeof msg,"SCORE score=%.10f alert=%d classifier_us=%" PRId64
+-            " decision_us=%" PRId64,probability,hit,score_end-score_start,score_end-src.start);
++            " decision_us=%" PRId64 " consumer_us=%" PRIu32 " span_us=%" PRIu32
++            " peak_cb_us=%" PRIu32 " cb_ge_500=%" PRIu32,probability,hit,
++            score_end-score_start,score_end-src.start,src.consumer_us,src.span_us,
++            src.peak_cb_us,src.misses);
+         line(msg);
+     }
+     return ai ? output.count : 0;
+--- a/pcg_e082/sdkconfig.defaults
++++ b/pcg_e082/sdkconfig.defaults
+@@ -9,3 +9,5 @@
+ CONFIG_FREERTOS_HZ=1000
+ CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+ # CONFIG_SPIRAM is not set
++CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
++CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER=y

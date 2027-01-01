@@ -4,10 +4,15 @@ This IOT314TC CW2 prototype processes two-second public heart sound recordings o
 
 [English reproduction guide](Reproduction_Guide.md) · [Download the reproduction supplement (ZIP)](https://github.com/xngo818/esp32s3-heart-sound-denoising/raw/refs/heads/main/CW2_Reproduction_Supplement.zip) · [How to read the results](results/README.md)
 
-**Start with the results.** Run the following command from the repository root with Python 3.12. It checks the file manifest, recalculates the six-noise averages and power estimates, and checks the recorded timing summaries. It needs only the Python standard library.
+**Revision materials** · [Experiment guide](revision/README.md) · [Model card](revision/MODEL_CARD.md) · [Calibration and QAT results](revision/expected/calibration.csv) · [Download Revision_Supplement.zip](https://github.com/xngo818/esp32s3-heart-sound-denoising/raw/refs/heads/main/Revision_Supplement.zip) · [Automated checks](https://github.com/xngo818/esp32s3-heart-sound-denoising/actions/workflows/verify.yml)
+
+The current checkout includes the revision files. Readers using the [paper's baseline commit](https://github.com/xngo818/esp32s3-heart-sound-denoising/tree/c955ad27edd2d7e21e8ada9dbc9cdc7ea0515600) can apply the revision ZIP as described in the experiment guide. The original CW2 ZIP linked above supplies separate tools for reproducing the baseline and collecting board timings.
+
+**Start with the results.** Run both commands from the repository root with Python 3.12. These checks use only the standard library. They verify file hashes and recalculate the archived comparisons without downloading recordings or contacting a device.
 
 ```sh
 python3 verify_results.py
+python3 revision/check_tables.py
 ```
 
 | Experiment | Observation | Evidence |
@@ -20,13 +25,15 @@ python3 verify_results.py
 
 | What you want to check | Where to start | What you need |
 |---|---|---|
-| Published numbers | `python3 verify_results.py` | Python 3.12 standard library |
+| Baseline results | `python3 verify_results.py` | Python 3.12 standard library |
+| Calibration, quantisation-aware training, synthetic probes and within-window power variation | [Revision checks](revision/README.md#1-check-the-archived-results) | Python 3.12 standard library for archived tables |
+| Repeat both timing protocols or measure task counters | [Board runner and optional profiling patch](revision/README.md#3-board-collection-and-verification) | ESP32-S3, prepared inputs and the matching firmware |
 | Packet timing, deadlines and five figures | [Guide, Section 1](Reproduction_Guide.md#1-start-with-a-clean-public-checkout) | Python packages and the included ZIP |
 | Frozen model and 19,908 held-out results | [Guide, Section 2](Reproduction_Guide.md#2-test-the-frozen-weights-on-public-recordings) | The two public datasets listed below |
 | Training, calibration and the D06 candidate | [Guide, Sections 3–4](Reproduction_Guide.md#3-training-and-the-missing-calibration-step) | Separate working copies and several GB of free space |
 | New RQ1 and RQ2 trials or power tests | [Guide, Section 5](Reproduction_Guide.md#5-new-hardware-experiments) | Physical ESP32-S3 and, for power only, a USB meter and camera |
 
-The [original experiment snapshot](https://github.com/xngo818/esp32s3-heart-sound-denoising/tree/23a1f75843638f3e44d98401810d2766c2120fc4) predates the supplement. Clone the current repository to get the ZIP. It includes the RQ1 streaming firmware, reduced paired timings, additional control analyses and scripts for Figures 2, 3, 5, 6 and 7. Figures 1 and 4 use the report source. Recorded timings let you check the analysis without a board. Collecting new timings requires the device.
+The [original experiment snapshot](https://github.com/xngo818/esp32s3-heart-sound-denoising/tree/23a1f75843638f3e44d98401810d2766c2120fc4) predates both supplements. The original `CW2_Reproduction_Supplement.zip` includes the RQ1 streaming firmware, reduced paired timings, additional control analyses and scripts for Figures 2, 3, 5, 6 and 7. Figures 1 and 4 use the report source. Recorded timings let you check the analysis without a board. Collecting new timings requires the device.
 
 ## Code map
 
