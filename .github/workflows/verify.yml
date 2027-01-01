@@ -1,0 +1,24 @@
+name: Verify archived results
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python verify_results.py
+      - run: python revision/check_tables.py
+      - name: Check the optional patch and preview both board protocols
+        run: |
+          git apply --check revision/profile.patch
+          python revision/hil.py rq1
+          python revision/hil.py rq2
+      - name: Build and run the lightweight verification image
+        run: |
+          docker build --target checks -t pcg-check .
+          docker run --rm pcg-check
