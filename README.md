@@ -6,7 +6,7 @@ This IOT314TC CW2 prototype processes two-second public heart sound recordings o
 
 **Revision materials** · [Experiment guide](revision/README.md) · [Model card](revision/MODEL_CARD.md) · [Calibration and QAT results](revision/expected/calibration.csv) · [Download Revision_Supplement.zip](https://github.com/xngo818/esp32s3-heart-sound-denoising/raw/refs/heads/main/Revision_Supplement.zip) · [Automated checks](https://github.com/xngo818/esp32s3-heart-sound-denoising/actions/workflows/verify.yml)
 
-**Additional measurements** · [Download Verification_Supplement.zip](https://github.com/xngo818/esp32s3-heart-sound-denoising/raw/refs/heads/main/Verification_Supplement.zip) for 96 instrumented runs, three USB power windows per state, a host inference comparison and the Table VII comparison. Extract it and run `python verification/verify.py` with Python 3.10 or later. This panel was measured after the profiling patch described in Section 4 of the revision guide. The two earlier archives remain unchanged.
+**Additional measurements** · [Download Verification_Supplement.zip](https://github.com/xngo818/esp32s3-heart-sound-denoising/raw/refs/heads/main/Verification_Supplement.zip) for 96 instrumented runs, five USB power windows per state across three dates, a host inference comparison and the Table VII comparison. Extract it and run `python verification/verify.py` with Python 3.10 or later. The 96 profiles used the patch described in Section 4 of the revision guide. The power check integrates 78,005 accepted readings from 35 windows. The two earlier archives remain unchanged.
 
 The current checkout includes the revision files. Readers using the [paper's baseline commit](https://github.com/xngo818/esp32s3-heart-sound-denoising/tree/c955ad27edd2d7e21e8ada9dbc9cdc7ea0515600) can apply the revision ZIP as described in the experiment guide. The original CW2 ZIP linked above supplies separate tools for reproducing the baseline and collecting board timings.
 
@@ -21,7 +21,7 @@ python3 revision/check_tables.py
 |---|---|---|
 | Host comparison, 316 clips per noise | INT8 gained 8.83 dB on average, compared with 4.20 dB for Wiener. Elliptic had the highest balanced accuracy at 53.2%, versus 44.6% for INT8. | [Six-noise means](results/six_noise_means.csv) |
 | ESP32-S3, 948 matched pairs | Reducing packets from 800 to 250 ms advanced decisions by a median of 54.1 to 430.8 ms across three starting offsets. At three seconds both schedules detected 1 of 9 positive visits and flagged 9 of 70 controls. | [Timing](results/timing.csv) and [deadlines](results/cutoff_summary.csv) |
-| Whole-board USB input, original run | With classification off, INT8 averaged 277.3 mW and Wiener averaged 266.7 mW. With two repeats, the three-window means were 276.42 and 266.65 mW, respectively. | [Meter readings and interpretation](results/README.md) |
+| Whole-board USB input, five runs | With classification off, mean ± sample SD was 275.55 ± 1.32 mW for INT8 and 265.88 ± 1.30 mW for Wiener. INT8 used an estimated 20.01 mJ more per replay cycle. | [Five-run measurements](Verification_Supplement.zip) · [First run](results/README.md) |
 
 ## Choose a reproduction path
 
@@ -133,7 +133,7 @@ python pcg_e07/tools/run_meter.py --port "$PORT" --mode all --clip mixed --relea
 
 The demo uses two examples. For the full 60 RQ1 runs and 1,896 RQ2 runs, use the [hardware sequence](Reproduction_Guide.md#5-new-hardware-experiments). It includes the continuous reference, batch baseline and the timed captures.
 
-The meter command runs seven 120 s windows. The board reports timing. Record power separately. For a new session use a separate folder containing `serial.log` and `readings.csv` with columns `window,elapsed_s,power_W,source`, starting at window 1. Run `python pcg_power/measurement/analyze_power.py "$SESSION" --input-type video` after reviewing the alignment. [Observed summary](pcg_power/measurement/comparison.csv) covers one accepted window per mode with classification disabled. It estimates whole-board USB input power only.
+The meter command runs seven 120 s windows. The board reports timing. Record power separately. For a new session use a separate folder containing `serial.log` and `readings.csv` with columns `window,elapsed_s,power_W,source`, starting at window 1. Run `python pcg_power/measurement/analyze_power.py "$SESSION" --input-type video` after reviewing the alignment. [Observed summary](pcg_power/measurement/comparison.csv) covers one accepted window per mode with classification disabled. For the five-run results in Table V, use the [verification archive](Verification_Supplement.zip). Both measurements cover whole-board USB input power only.
 
 ## 5. Provenance and checks
 
